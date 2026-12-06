@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Festival List | Smart Long Weekend &amp; Holiday Planner</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body data-page="festivals">
+    <!-- Top Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+      <div class="container">
+        <a class="navbar-brand" href="dashboard.html">
+          <i class="bi bi-calendar2-week me-2"></i>StretchBreak
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="dashboard.html">Dashboard</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="settings.html">Holiday Settings</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="calendar.html">Annual Calendar</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="recommendations.html">Recommendations</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="festivals.html">Festival List</a>
+            </li>
+          </ul>
+          <span id="backendStatusBadge" class="badge rounded-pill text-bg-secondary">
+            Checking Backend...
+          </span>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container py-4">
+      <div class="mb-4">
+        <h1 class="h3 fw-bold mb-1">Festival &amp; Holiday Dataset</h1>
+        <p class="text-muted mb-0">
+          Inspect verified regional holidays, separate restricted holidays, or add/edit custom dates.
+        </p>
+      </div>
+
+      <div id="festivalsAlert" class="d-none" role="alert"></div>
+
+      <div class="row g-4">
+        <!-- Left: Filter & Table -->
+        <div class="col-lg-8">
+          <div class="card p-3 mb-3">
+            <div class="row g-2 align-items-end">
+              <div class="col-sm-3">
+                <label for="festFilterYear" class="form-label small fw-semibold mb-1">Year</label>
+                <select id="festFilterYear" class="form-select form-select-sm">
+                  <option value="">All Years</option>
+                  <option value="2027" selected>2027</option>
+                  <option value="2028">2028</option>
+                </select>
+              </div>
+              <div class="col-sm-3">
+                <label for="festFilterState" class="form-label small fw-semibold mb-1">State</label>
+                <select id="festFilterState" class="form-select form-select-sm">
+                  <option value="">All Regions</option>
+                </select>
+              </div>
+              <div class="col-sm-3">
+                <label for="festFilterType" class="form-label small fw-semibold mb-1">Type</label>
+                <select id="festFilterType" class="form-select form-select-sm">
+                  <option value="">All Types</option>
+                  <option value="general">General Public</option>
+                  <option value="restricted">Restricted</option>
+                  <option value="coinciding_observance">Coinciding Off</option>
+                  <option value="local">Local (District)</option>
+                  <option value="custom">Custom</option>
+                </select>
+              </div>
+              <div class="col-sm-3">
+                <label for="festSearchInput" class="form-label small fw-semibold mb-1">Search</label>
+                <input
+                  type="text"
+                  id="festSearchInput"
+                  class="form-control form-control-sm"
+                  placeholder="Festival name..."
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="card p-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h2 class="h6 fw-bold mb-0">Holiday Entries</h2>
+              <span class="small text-muted" id="festCountText">0 entries</span>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle small mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Festival</th>
+                    <th>Date</th>
+                    <th>Region</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th class="text-end">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="festivalsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Add / Edit Festival Form -->
+        <div class="col-lg-4">
+          <div class="card p-4">
+            <h2 class="h5 fw-bold mb-3" id="festFormTitle">Add / Edit Festival</h2>
+            <form id="festivalEditForm">
+              <div class="mb-3">
+                <label for="festFormName" class="form-label small fw-semibold">Festival Name</label>
+                <input
+                  type="text"
+                  id="festFormName"
+                  class="form-control form-control-sm"
+                  placeholder="e.g. Deepavali"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="festFormDate" class="form-label small fw-semibold">Date</label>
+                <input
+                  type="date"
+                  id="festFormDate"
+                  class="form-control form-control-sm"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="festFormState" class="form-label small fw-semibold">State / Region</label>
+                <input
+                  type="text"
+                  id="festFormState"
+                  class="form-control form-control-sm"
+                  list="stateSuggestions"
+                  value="Karnataka"
+                  required
+                />
+                <datalist id="stateSuggestions">
+                  <option value="Karnataka"></option>
+                  <option value="Andhra Pradesh"></option>
+                  <option value="Tamil Nadu"></option>
+                  <option value="Kerala"></option>
+                </datalist>
+              </div>
+
+              <div class="row g-2 mb-3">
+                <div class="col-6">
+                  <label for="festFormType" class="form-label small fw-semibold">Holiday Type</label>
+                  <select id="festFormType" class="form-select form-select-sm">
+                    <option value="general">General</option>
+                    <option value="restricted">Restricted</option>
+                    <option value="local">Local</option>
+                    <option value="custom">Custom</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label for="festFormStatus" class="form-label small fw-semibold">Verification</label>
+                  <select id="festFormStatus" class="form-select form-select-sm">
+                    <option value="user_added">User Added</option>
+                    <option value="verified">Verified</option>
+                    <option value="provisional">Provisional</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="festFormNotes" class="form-label small fw-semibold">Notes (Optional)</label>
+                <input
+                  type="text"
+                  id="festFormNotes"
+                  class="form-control form-control-sm"
+                  placeholder="Source or regional note"
+                />
+              </div>
+
+              <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-primary btn-sm" id="festFormSubmitBtn">
+                  <i class="bi bi-save me-1"></i>Save Festival
+                </button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="festFormClearBtn">
+                  Clear Form
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/app.js"></script>
+  </body>
+</html>

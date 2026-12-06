@@ -1,0 +1,176 @@
+/* Smart Long Weekend & Holiday Planner - Shared Styles */
+
+:root {
+  --bg-page: #f4f6f9;
+  --surface: #ffffff;
+  --border-subtle: #e2e8f0;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --primary: #2563eb;
+  --weekly-bg: #e0f2fe;
+  --weekly-text: #0369a1;
+  --festival-bg: #dcfce7;
+  --festival-text: #15803d;
+  --restricted-bg: #fef9c3;
+  --restricted-text: #a16207;
+  --leave-bg: #ffedd5;
+  --leave-text: #c2410c;
+  --streak-ring: #2563eb;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.card {
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.kpi-card {
+  transition: transform 0.15s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+}
+
+.kpi-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.kpi-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ML Tier Badges */
+.badge-highly {
+  background-color: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+.badge-moderately {
+  background-color: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+.badge-less {
+  background-color: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+/* Annual Calendar Grid */
+.month-card {
+  height: 100%;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.calendar-weekday-hdr {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 4px 0;
+}
+
+.calendar-day {
+  font-size: 0.8rem;
+  padding: 6px 2px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background-color: #ffffff;
+  color: var(--text-main);
+  cursor: default;
+  position: relative;
+}
+
+.calendar-day.empty {
+  background-color: transparent;
+  border: none;
+}
+
+.calendar-day.day-weekly {
+  background-color: var(--weekly-bg);
+  color: var(--weekly-text);
+  font-weight: 600;
+}
+
+.calendar-day.day-festival {
+  background-color: var(--festival-bg);
+  color: var(--festival-text);
+  font-weight: 700;
+}
+
+.calendar-day.day-restricted {
+  background-color: var(--restricted-bg);
+  color: var(--restricted-text);
+  border: 1px dashed #eab308;
+}
+
+.calendar-day.day-leave {
+  background-color: var(--leave-bg);
+  color: var(--leave-text);
+  font-weight: 700;
+  border: 1px solid #fb923c;
+}
+
+.calendar-day.day-streak {
+  box-shadow: inset 0 0 0 2px var(--streak-ring);
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+.legend-working {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+}
+
+.legend-weekly {
+  background-color: var(--weekly-bg);
+}
+
+.legend-festival {
+  background-color: var(--festival-bg);
+}
+
+.legend-restricted {
+  background-color: var(--restricted-bg);
+  border: 1px dashed #eab308;
+}
+
+.legend-leave {
+  background-color: var(--leave-bg);
+  border: 1px solid #fb923c;
+}
+
+.legend-streak {
+  background-color: #eff6ff;
+  border: 2px solid var(--streak-ring);
+}
